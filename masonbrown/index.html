@@ -36,12 +36,16 @@
     background: linear-gradient(to right, #adadad, #feb47b);  
   transition: background 1s ease-in-out;
   }
-  
+  #about-me:hover {
+    background: linear-gradient(to right, #efebe6, #feb47b);  
+  transition: background 1s ease-in-out;
+  }
     </style>
 </head>
 <body>
     <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-primary-subtle bp-gradient pulse-navbar">
       <div class="laser-sphere"></div>
+    
         <div class="container-fluid">
             <a class="navbar-brand" href="#">Mason Brown</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -129,8 +133,8 @@
                 
                 <ul class="text-start">
                     <li><strong>Eryndor</strong> is a third person action adventure game focused on environment and story driven lore</li>
-                    <li><strong>Being created using Unreal Engine 5.4.1</strong>I chose this version because it offers the best performance and features for my vision.<br></li>
-                    <li><strong>Audio Engineer</strong><br>Empire, Republic, Sony(2010 - Present)</li>
+                    <li><strong>Being created using Unreal Engine 5.4.1</strong> I chose this version because it offers the best performance and features for my vision.<br></li>
+                    <li><strong>Audio Engineer</strong><br>Empire, Republic, Sony, freelance(2010 - Present)</li>
                     <li><strong>Combat Driven, Story Steering</strong><br>Eryndor puts you in the shoes of Kalen, our protagonist. A mixture of merciless combat and rich storytelling make for an exciting experience.<a href="https://www.instagram.com/eryndorgameofficial/" target="_blank"> Follow here for updates!</a></li>
                 </ul>
             </section>
@@ -154,11 +158,11 @@
                        <li>Agile methodologies and Scrum framework knowledge</li>
                   </ul>
              </section> 
-             <section id="about-me" class="container text-center">
+             <section id="about-me" class="card p-3 m-3 shadow container text-center">
               <h5 class="mt-5">Lets start from the beginning</h5>
               <p class="mt-5">I began my professional career in the music industry, signing my first recording contract at 24 and spending over a decade as a producer, songwriter, and performer. During that time, I developed a deep understanding of creativity, collaboration, and complex system management—skills that naturally translated into technology. My passion for building and problem-solving led me to explore game development, where I began creating systems inside of games using Unreal Engine. This hands-on experience sparked a fascination with the foundations of object-oriented programming, motivating me to dive deeply into software engineering. Through studying programming principles and designing my own projects, I have transformed my creative instincts into technical expertise, merging my artistic background with a strong command of coding, game development, and system design.</p>
              </section> 
-             <section id="contact-us" d-flex justify-content-center flex-wrap mt-5"> 
+             <section id="contact-us" class="d-flex justify-content-center flex-wrap mt-5"> 
               <section class="card p-3 m-3 shadow" style="width: 18rem;">
                   <h4>Contact</h4>
                   <ul class="text-start">
@@ -170,7 +174,7 @@
               </section>
             </section>
             <footer id="footer" class="mt-5" >
-              <p>&copy; 2023 Mason Brown. All rights reserved.</p>
+              <p>&copy; 2026 Mason Brown. All rights reserved.</p>
             </footer>
     </main>
     
@@ -182,8 +186,13 @@
   const sphere = document.querySelector('.laser-sphere');
   const navbar = document.querySelector('.pulse-navbar');
   let angle = 0;
+  let isBouncing = false;
+  let bounceVelocity = 0;
+  let bounceHeight = 0;
+  const BOUNCE_STRENGTH = 20;
+  const GRAVITY = 0.6;
   
-  // Create a canvas for the trail effect
+  
   const canvas = document.createElement('canvas');
   canvas.style.position = 'absolute';
   canvas.style.top = '0';
@@ -203,11 +212,23 @@
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
   
+  
+  sphere.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!isBouncing) {
+      isBouncing = true;
+      bounceVelocity = -BOUNCE_STRENGTH;
+    }
+  });
+  
+  
+  sphere.style.pointerEvents = 'auto';
+  sphere.style.cursor = 'pointer';
+  
   function animate() {
     const navbarRect = navbar.getBoundingClientRect();
     const width = navbarRect.width;
     const height = navbarRect.height;
-    
     
     const perimeter = (width + height) * 2;
     const distance = (angle % perimeter);
@@ -215,40 +236,52 @@
     let x, y;
     
     if (distance < width) {
-      
       x = distance;
       y = 0;
     } else if (distance < width + height) {
-      
       x = width;
       y = distance - width;
     } else if (distance < width * 2 + height) {
-      
       x = width - (distance - width - height);
       y = height;
     } else {
-      
       x = 0;
       y = height - (distance - width * 2 - height);
     }
     
-    // Add current position to trail
-    positions.push({ x: x + 10, y: y + 10 }); // Offset to center of sphere
     
+    if (isBouncing) {
+      bounceVelocity += GRAVITY;
+      bounceHeight += bounceVelocity;
+      
+      
+      if (bounceHeight >= 0 && bounceVelocity > 0.5) {
+        bounceHeight = 0;
+        bounceVelocity = 0;
+        isBouncing = false;
+      } else if (bounceHeight >= 0 && bounceVelocity > 0 && bounceVelocity < 0.5) {
+        bounceHeight = 0;
+        bounceVelocity = 0;
+        isBouncing = false;
+      }
+    }
+    
+    
+    positions.push({ x: x + 10, y: y + 10 + bounceHeight });
     
     if (positions.length > 70) {
       positions.shift();
     }
     
-    // Clear canvas
+    
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
-    // Draw trail with gradient
+    
     const gradient = ctx.createLinearGradient(
       positions[0]?.x || x, 
       positions[0]?.y || y, 
       x + 10, 
-      y + 10
+      y + 10 + bounceHeight
     );
     gradient.addColorStop(0, 'rgba(0, 255, 136, 0)');
     gradient.addColorStop(1, 'rgba(0, 255, 136, 0.8)');
@@ -258,7 +291,7 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     
-    // Draw smooth trail line
+    
     if (positions.length > 1) {
       ctx.beginPath();
       ctx.moveTo(positions[0].x, positions[0].y);
@@ -269,9 +302,9 @@
       ctx.stroke();
     }
     
-    // Update sphere position
+    
     sphere.style.left = x + 'px';
-    sphere.style.top = y + 'px';
+    sphere.style.top = (y + bounceHeight) + 'px';
     
     angle += 2;
     requestAnimationFrame(animate);
@@ -279,6 +312,7 @@
   
   animate();
 </script>
+
 
 
 

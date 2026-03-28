@@ -39,6 +39,27 @@
   pointer-events: none;
 }
 
+.laser-sphere-container {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.laser-sphere {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fffd71, #d6a160);
+  box-shadow: 0 0 15px #ded989, 0 0 30px #e9ac49, inset -2px -2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  pointer-events: none;
+  top: -5px;
+  left: -5px;
+}
 
 
 
