@@ -1,0 +1,66 @@
+
+
+.pulse-navbar {
+  animation: pulseBackground 4s ease-in-out infinite alternate;
+  position: relative;
+  overflow: visible;
+}
+
+@keyframes pulseBackground {
+  0% {
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+  }
+  50% {
+    background: linear-gradient(to right, #feb47b, #ff7e5f);
+  }
+  100% {
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+  }
+}
+
+.card {
+  border-radius: 15px;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.laser-sphere {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #00ff88, #00aa44);
+  box-shadow: 0 0 15px #d8ab38, 0 0 30px #00ff88, inset -2px -2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.laser-sphere-container {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.laser-sphere {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fffd71, #d6a160);
+  box-shadow: 0 0 15px #ded989, 0 0 30px #e9ac49, inset -2px -2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  pointer-events: none;
+  top: -5px;
+  left: -5px;
+}
+
+
+
+
