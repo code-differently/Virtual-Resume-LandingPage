@@ -1,0 +1,175 @@
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: flex-end; /* pushes nav links to the right */
+    align-items: center;
+    background: #0a2540;
+    padding: 20px 10%;
+    position: sticky; /* makes navbar stick */
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-left: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: #1a73e8;
+}
+
+/* HERO SECTION */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 10%;
+    background: white;
+}
+
+.hero-paragraph h1 {
+    font-size: 40px;
+}
+
+.hero-paragraph h2 {
+    color: #1a73e8;
+    margin: 10px 0;
+}
+
+.hero-paragraph p {
+    margin-top: 20px;
+    margin-bottom: 25px; /* space before button */
+    max-width: 600px;
+}
+
+.hero-image img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* BUTTON */
+
+.button {
+    background: #1a73e8;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.button:hover {
+    background: #155ab6;
+}
+
+/*SECTIONS */
+
+section {
+    padding: 70px 10%;
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: #0a2540;
+}
+
+/* ABOUT SECTION */
+
+#about p {
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+/* fdEXPERIENCE */
+
+.job {
+    margin-bottom: 40px;
+}
+
+.job h3 {
+    color: #1a73e8;
+}
+
+.job ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+/* EDUCATION */
+
+.school {
+    margin-bottom: 35px;
+}
+
+/* PROJECTS */
+
+.project-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+/* SKILLS SECTION */
+
+.skills-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.skills-grid div {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+}
+
+.skills-grid ul {
+    padding-left: 20px;
+}
+
+.skills-grid li {
+    margin-bottom: 8px;
+}
+
+/* CONTACT SECTION */
+
+#contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #0a2540;
+    color: white;
+}
