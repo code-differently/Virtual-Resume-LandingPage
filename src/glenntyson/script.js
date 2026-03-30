@@ -234,7 +234,7 @@ if (themeToggle) {
 }
 
 /* YouTube music setup */
-const YOUTUBE_URL = "https://www.youtube.com/watch?v=qzyl0f3mRG0";
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=yW51MHHHL7Y";
 const MUSIC_ENABLED_KEY = "portfolioMusicEnabled";
 const MUSIC_TIME_KEY = "portfolioMusicTime";
 const MUSIC_VIDEO_KEY = "portfolioMusicVideoId";
