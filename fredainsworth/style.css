@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e2f;
+    color: #ffffff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #2a2a3e;
+    border-bottom: 3px solid #00d4ff;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0, 212, 255, 0.2);
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+nav li {
+    flex: 1;
+    text-align: center;
+}
+
+nav a {
+    display: block;
+    padding: 20px;
+    color: #00d4ff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border-right: 1px solid rgba(0, 212, 255, 0.2);
+    position: relative;
+}
+
+nav li:last-child a {
+    border-right: none;
+}
+
+nav a:hover {
+    background-color: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    text-shadow: 0 0 10px #00d4ff;
+    transform: scale(1.05);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #00d4ff;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Main Content */
+main {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sections */
+section {
+    margin-bottom: 60px;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 2px solid #00d4ff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+section:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border-color: #00d4ff;
+    transform: translateY(-5px);
+}
+
+section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #2a2a3e;
+    border-bottom: 2px solid #00d4ff;
+    padding-bottom: 10px;
+}
+
+section p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333333;
+}
+img{
+    width: 300px;
+    height: 300px;
+    border: 2px solid #00d4ff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 22px;
+    }
+}
+
+/* Link color behavior */
+a:link,
+a:visited {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover,
+a:active {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* If your link style is still overridden by browser defaults, enforce with !important */
+a:visited {
+    color: #007bff !important;
+}
