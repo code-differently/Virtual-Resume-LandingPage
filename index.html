@@ -8,6 +8,55 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
+
+    <div id="loader">
+  <div class="loader-content">
+    <p class="loader-label">SYSTEM BOOT</p>
+    <h1 id="loader-percent">0%</h1>
+
+    <div class="loader-bar">
+      <div class="loader-fill" id="loader-fill"></div>
+    </div>
+
+  <script>
+  window.addEventListener("load", () => {
+    const percentText = document.getElementById("loader-percent");
+    const fill = document.getElementById("loader-fill");
+    const loader = document.getElementById("loader");
+
+    let progress = 0;
+
+    const interval = setInterval(() => {
+      progress++;
+
+      percentText.textContent = progress + "%";
+      fill.style.width = progress + "%";
+
+      if (progress >= 100) {
+        clearInterval(interval);
+
+        setTimeout(() => {
+          loader.classList.add("hidden");
+          document.body.classList.add("page-loaded");
+        }, 400);
+      }
+    }, 15);
+  });
+</script>
+
+    <p class="loader-subtext">Initializing portfolio systems...</p>
+  </div>
+</div>
+
+
+    <div class="startup-popup" id="startupPopup">
+        <div class="popup-inner">
+            <p class="popup-label">SYSTEM STATUS</p>
+            <h2>Initializing portfolio...</h2>
+            <p class="popup-subtext">Loading projects, experience, and creative systems.</p>
+        </div>
+    </div>
+
     <div class="bg-grid"></div>
     <div class="bg-glow"></div>
 
@@ -48,10 +97,13 @@
                     <div class="hero-left">
                         <p class="hero-kicker">Software Developer • Game Developer • Creative Technologist</p>
 
-                        <h1>
-                            Building interactive systems
-                            <br>
-                            and polished digital experiences.
+                         <h1 class="hero-text">
+                            <span class="line">Building</span>
+                            <span class="line">interactive</span>
+                            <span class="line">systems</span>
+                            <span class="line">and polished</span>
+                            <span class="line">digital</span>
+                            <span class="line">experiences.</span>
                         </h1>
 
                         <p class="hero-subtitle">
