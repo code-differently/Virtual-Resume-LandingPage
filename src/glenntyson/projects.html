@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glenn Tyson | Projects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="cursorEffectCanvas" class="cursor-effect-canvas"></canvas>
+
+  <header class="site-header">
+    <div class="page-width header-layout">
+      <div class="identity-block">
+        <h1>Glenn Tyson</h1>
+        <p class="site-subtitle">Student Portfolio & Resume</p>
+      </div>
+
+      <div class="header-actions">
+        <nav class="site-nav" id="siteNav">
+          <a href="index.html#about">About</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#certifications">Certifications</a>
+          <a href="projects.html">Projects</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#contact">Contact</a>
+          <span class="nav-indicator" id="navIndicator"></span>
+        </nav>
+
+        <div class="ui-controls">
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+
+          <div class="music-controls">
+            <button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle background music">
+              Music Off
+            </button>
+
+            <label class="volume-control" for="volumeSlider">
+              <span>Volume</span>
+              <input
+                type="range"
+                id="volumeSlider"
+                min="0"
+                max="100"
+                value="35"
+                aria-label="Music volume"
+              >
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="youtubePlayerWrap" class="youtube-player-wrap" aria-hidden="true">
+    <div id="youtubePlayer"></div>
+  </div>
+
+  <main class="page-width">
+    <section class="resume-section page-intro-section">
+      <p class="section-label">Projects</p>
+      <h2>My Work</h2>
+      <p>
+        These projects show my growth in Java, backend development, problem solving,
+        and building applications through hands-on practice.
+      </p>
+    </section>
+
+    <section class="project-stack">
+      <article class="project-entry">
+        <div class="project-entry-top">
+          <h3>Java Chess Game</h3>
+          <span class="project-type">Java / JavaFX</span>
+        </div>
+        <p>
+          A chess application built with Java and JavaFX that includes game logic,
+          board movement, and a graphical interface for playing chess.
+        </p>
+        <p>
+          This project helped me strengthen object-oriented programming, class design,
+          and working with interactive user interfaces.
+        </p>
+        <a
+          class="button-main project-cta"
+          href="https://github.com/GTyson261/ChessGame"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="github-icon"></span>
+          View on GitHub
+        </a>
+      </article>
+
+      <article class="project-entry">
+        <div class="project-entry-top">
+          <h3>Forum Web App</h3>
+          <span class="project-type">Java / SQLite</span>
+        </div>
+        <p>
+          A forum-style web application built with Java, SQLite, and a custom HTTP server.
+          It supports user login, post creation, editing, and deleting posts.
+        </p>
+        <p>
+          This project helped me practice backend logic, database integration,
+          routing, debugging, and test coverage.
+        </p>
+      </article>
+
+      <article class="project-entry">
+        <div class="project-entry-top">
+          <h3>Portfolio Website</h3>
+          <span class="project-type">HTML / CSS / JavaScript</span>
+        </div>
+        <p>
+          A personal portfolio site designed to introduce who I am, show my skills,
+          and highlight my projects in a clean, professional layout.
+        </p>
+        <p>
+          This project helped me improve responsive design, page structure,
+          styling, and interactive front-end effects.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Glenn Tyson</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
